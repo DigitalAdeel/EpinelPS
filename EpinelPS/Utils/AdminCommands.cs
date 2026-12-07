@@ -1207,7 +1207,7 @@ public class AdminCommands
                 {
                     Console.WriteLine($"{Path.GetFileName(file)}: skipped, not a plain sqlite file (encrypted?)");
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
                     Console.WriteLine($"{Path.GetFileName(file)}: not ok ({ex.Message})");
                 }
