@@ -1,4 +1,4 @@
-﻿namespace EpinelPS.LobbyServer.Lostsector;
+namespace EpinelPS.LobbyServer.Lostsector;
 
 [GameRequest("/lostsector/savefieldobject")]
 public class SaveFieldObject : LobbyMessage
