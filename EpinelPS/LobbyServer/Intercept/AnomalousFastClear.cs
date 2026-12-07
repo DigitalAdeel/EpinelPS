@@ -32,8 +32,6 @@ public class AnomalousFastClear : LobbyMessage
         ResFastClearInterceptAnomalous response = new()
         {
             DamageDealt = maxDamage,
-            NormalReward = sRes.NormalReward,
-            BonusReward = sRes.BonusReward,
             TodayRemainingTickets = user.ResetableData.InterceptionTickets
         };
 

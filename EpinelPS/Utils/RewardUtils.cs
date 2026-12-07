@@ -305,7 +305,6 @@ public class RewardUtils
                 Console.WriteLine($"[UseBundleBox] װ����Ʒ Id{rewardId} ��������װ����");
 
                 int level = 0; // Default to 0
-                ItemSubType itemSubType = GameData.Instance.GetItemSubType(rewardId);
 
                 // Check if Harmony Cube set level to 1
                 if (itemSubType == ItemSubType.HarmonyCube)

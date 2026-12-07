@@ -88,7 +88,6 @@ public class TTSEnter : LobbyMessage
         response.SongPlayDataList.AddRange(songPlayList);
         response.TotalPlayTime = ttsData.TotalPlayTime;
         response.AvailableEventTtsSongManagerTableIds.AddRange(ttsData.UnlockSongId);
-        response.AlbumRedDotCutoffDateFromNewProductPopUp = ttsData.NewProductPopUp;
         response.AlbumRedDotCutoffDateFromShop = ttsData.DateFromShop;
         response.HasSelectProceedOnExpertAlertPopUp = true;
         EventTTSProductNoticeManagerRecord_Raw? noticeid = GameData.Instance.EventTTSProductNoticeManagerTable.Values
@@ -174,7 +173,7 @@ public class TTSEnter : LobbyMessage
             };
         }
 
-        IntMission(ref ttsData);        
+        IntMission(ref ttsData);
 
         if (ttsData.UnlockSongId.Count < Unlocksong.Count)
         {

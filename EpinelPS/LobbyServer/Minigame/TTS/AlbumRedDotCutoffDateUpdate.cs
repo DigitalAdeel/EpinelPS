@@ -14,17 +14,17 @@ public class AlbumRedDotCutoffDateUpdate : LobbyMessage
 
         //Logging.WriteLine($"{req.Timestamp},{req.Type}", LogType.Info);
 
-        switch (req.Type)
-        {
-            case TtsAlbumRedDotCutoffDateType.Shop:
-                user.TTSGameData[1].DateFromShop = req.Timestamp;
-                break;
-            case TtsAlbumRedDotCutoffDateType.NewProductPopUp:
-                user.TTSGameData[1].NewProductPopUp = req.Timestamp;
-                break;
-            default:
-                break;
-        }
+        // switch (req.GetType())
+        // {
+        //     case TtsAlbumRedDotCutoffDateType.Shop:
+        //         user.TTSGameData[1].DateFromShop = req.Timestamp;
+        //         break;
+        //     case TtsAlbumRedDotCutoffDateType.NewProductPopUp:
+        //         user.TTSGameData[1].NewProductPopUp = req.Timestamp;
+        //         break;
+        //     default:
+        //         break;
+        // }
 
         JsonDb.Save();
         // TODO

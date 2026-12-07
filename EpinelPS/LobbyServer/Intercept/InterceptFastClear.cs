@@ -1,5 +1,6 @@
 using EpinelPS.Database;
 using EpinelPS.Utils;
+using Google.Protobuf.Collections;
 
 namespace EpinelPS.LobbyServer.Intercept;
 
@@ -32,11 +33,11 @@ public class FastClearInterceptData : LobbyMessage
         ResFastClearIntercept response = new()
         {
             Damage = maxDamage,
-            NormalReward = sRes.NormalReward,
-            BonusReward = sRes.BonusReward,
             TicketCount = user.ResetableData.InterceptionTickets,
-            MaxTicketCount = JsonDb.Instance.MaxInterceptionCount
+            MaxTicketCount = JsonDb.Instance.MaxInterceptionCount,
+            Result = FastClearResult.Success
         };
+
 
         user.AddTrigger(Data.Trigger.InterceptClear, 1);
         JsonDb.Save();

@@ -32,8 +32,11 @@ public class FinishAnomalousIntercept : LobbyMessage
 
         ResFinishInterceptAnomalous response = new()
         {
-            NormalReward = sRes.NormalReward,
-            BonusReward = sRes.BonusReward
+            Reward = new NetInterceptSingleBattleReward
+            {
+                Reward = sRes.NormalReward,
+                BonusReward = sRes.BonusReward
+            }
         };
 
         user.AddTrigger(Data.Trigger.InterceptClear, 1);
