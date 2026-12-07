@@ -1,4 +1,4 @@
-﻿using EpinelPS.Data;
+using EpinelPS.Data;
 using EpinelPS.Database;
 using EpinelPS.Utils;
 using Org.BouncyCastle.Asn1.Pkcs;
@@ -23,7 +23,7 @@ public class AllObtain : LobbyMessage
             NetUserMailData? maildata = user.MailDatas[key];
 
             maildata.State = 2;
-            response.SucceedMails.Add(new global::Mail { Msn = key, Type = maildata.Type });
+            response.SucceedMails.Add(new EpinelPS.Mail() { Msn = key,Type = maildata.Type});
 
             if (maildata.HasReward)
             {
@@ -38,8 +38,13 @@ public class AllObtain : LobbyMessage
 
         }
 
-        response.Reward = ret;
+        if (!user.MailDatas.Values.Any(m => m.State == 1 && m.HasReward))
+        {
+            user.Badges.RemoveAll(b => b.BadgeContent == BadgeContents.Mailbox || b.BadgeContent == BadgeContents.MailboxMessage);
+        }
 
+        response.Reward = ret;
+        
         // TODO
         JsonDb.Save();
         await WriteDataAsync(response);

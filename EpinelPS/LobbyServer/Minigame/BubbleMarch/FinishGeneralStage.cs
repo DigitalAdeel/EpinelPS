@@ -1,6 +1,7 @@
 ﻿using EpinelPS.Data;
 using EpinelPS.Database;
 using EpinelPS.Utils;
+using static EpinelPS.ResSuddenEventComplete.Types.BuffRewardData.Types;
 
 namespace EpinelPS.LobbyServer.Minigame.BubbleMarch;
 
@@ -30,7 +31,7 @@ public class FinishGeneralStage : LobbyMessage
 
                 response.RewardUpgradeCurrency[stage.FirstRewardCurrencyId] = stage.FirstRewardCurrencyValue;
             }
-
+           
             var progress = new BmHelper.MissionProgressData
             {
                 CostCurrency = (1, req.StageMissionData.UseCurrency),
@@ -38,12 +39,12 @@ public class FinishGeneralStage : LobbyMessage
                 HeroSummon = req.StageMissionData.HeroSummon.Keys.ToList(),
                 KillEnemy = req.StageMissionData.KillEnemy.Values.Sum(),
                 WaveClear = req.StageMissionData.WaveClear,
-                MinionSummon = req.StageMissionData.MinionSummon.Values.Sum(),
+                MinionSummon =req.StageMissionData.MinionSummon.Values.Sum(),
                 TargetLevelUp = req.StageMissionData.TargetLevelUp.Values.Max(),
-                LevelUpCount = req.StageMissionData.LevelUpCount
+                LevelUpCount = req.StageMissionData.LevelUpCount                
             };
 
-            BmHelper.UpMission(marchData, MiniGameSystemType.Arcade, progress);
+            BmHelper.UpMission(marchData, MiniGameSystemType.Arcade, progress);           
 
             response.UpdatedAchievementMissions.AddRange(MiniGameHelper
                 .ToProtoDict<int, NetMiniGameBubbleMarchMissionData, MiniGameBubbleMarchMissionData>(marchData.AchievementMissionDataList).Values);
