@@ -92,26 +92,50 @@ public static class NormalShopHelper
 
         foreach (var selection in state.ProductIdsByOrder.OrderBy(x => x.Key))
         {
+            var userBuyCounts = new List<EventShopProductData>();
             if (!GameData.Instance.ContentsShopProductTable.TryGetValue(selection.Value, out var product))
                 continue;
             result.List.Add(new NetShopProductInfoData
             {
-                Order = product.ProductOrder,
-                ProductId = product.Id,
-                BuyLimitCount = product.IsLimit ? product.BuyLimitCount : 0,
-                BuyCount = state.BuyCountsByOrder.GetValueOrDefault(product.ProductOrder),
+                    Order = product.ProductOrder,
+                    ProductId = product.Id,
+                    BuyLimitCount = product.BuyLimitCount,
+                    BuyCount = userBuyCounts.FirstOrDefault(x => x.ProductTid == product.Id)?.BuyCount ?? 0,
+                    GoodsType = (int)product.GoodsType,
+                    GoodsId = product.GoodsId,
+                    GoodsValue = product.GoodsValue,
+                    PriceType = (int)product.PriceType,
+                    PriceId = product.PriceId,
+                    PriceValue = product.PriceValue,
+                    DiscountedPrice = product.PriceValue,
+                    IsLimit = product.IsLimit,
+                    BundleId = product.BundleId,
+                    ProductProb = product.ProductProb,
+                    DiscountProbId = product.DiscountProbId,
+                    AddMark = (int)product.AddMark,
             });
         }
         if (isMileage)
         {
-            GetPinnedProducts(user, shop).ForEach(p =>
+            GetPinnedProducts(user, shop).ForEach(product =>
                 {
                     result.List.Add(new NetShopProductInfoData
                     {
-                        Order = p.ProductOrder,
-                        ProductId = p.Id,
-                        BuyLimitCount = p.BuyLimitCount,
-                        BuyCount = state.PinnedBuyCounts.GetValueOrDefault(p.Id),
+                        Order = product.ProductOrder,
+                        ProductId = product.Id,
+                        BuyLimitCount = product.BuyLimitCount,
+                        GoodsType = (int)product.GoodsType,
+                        GoodsId = product.GoodsId,
+                        GoodsValue = product.GoodsValue,
+                        PriceType = (int)product.PriceType,
+                        PriceId = product.PriceId,
+                        PriceValue = product.PriceValue,
+                        DiscountedPrice = product.PriceValue,
+                        IsLimit = product.IsLimit,
+                        BundleId = product.BundleId,
+                        ProductProb = product.ProductProb,
+                        DiscountProbId = product.DiscountProbId,
+                        AddMark = (int)product.AddMark,
                     });
                 });
         }
