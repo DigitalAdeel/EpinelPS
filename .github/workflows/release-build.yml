@@ -1,4 +1,4 @@
-name: Build, Package, and Release
+name: Build, Package, and Release (Hybrid)
 
 on:
   workflow_dispatch:
@@ -13,9 +13,10 @@ jobs:
       sha_full: ${{ steps.commit_info.outputs.sha_full }}
       commit_msg: ${{ steps.commit_info.outputs.commit_msg }}
     steps:
-      - name: Checkout Code
+      - name: Checkout Hybrid Branch
         uses: actions/checkout@v4
         with:
+          ref: Hybrid
           fetch-depth: 0
 
       - name: Install .NET 10
@@ -65,9 +66,10 @@ jobs:
       sha_full: ${{ steps.commit_info.outputs.sha_full }}
       commit_msg: ${{ steps.commit_info.outputs.commit_msg }}
     steps:
-      - name: Checkout Code
+      - name: Checkout Hybrid Branch
         uses: actions/checkout@v4
         with:
+          ref: Hybrid
           fetch-depth: 0
 
       - name: Install .NET 10
@@ -112,10 +114,10 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Checkout Code
+      - name: Checkout Hybrid Branch
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: Hybrid
 
       - name: Download Build Artifacts
         uses: actions/download-artifact@v4
@@ -141,7 +143,7 @@ jobs:
           tag_name: ${{ needs.build-windows-epinelps.outputs.sha }}
           name: ${{ needs.build-windows-epinelps.outputs.commit_msg }}
           body: |
-            Automated release compiled from latest commit: **${{ needs.build-windows-epinelps.outputs.commit_msg }}** (`${{ needs.build-windows-epinelps.outputs.sha }}`)
+            Automated release compiled from `Hybrid` branch commit: **${{ needs.build-windows-epinelps.outputs.commit_msg }}** (`${{ needs.build-windows-epinelps.outputs.sha }}`)
             
             Full Commit: https://github.com/${{ github.repository }}/commit/${{ needs.build-windows-epinelps.outputs.sha_full }}
           draft: false
